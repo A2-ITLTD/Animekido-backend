@@ -129,6 +129,7 @@ const createReview = async (req, res) => {
       mediaKind,
       mediaUrl,
       mediaPublicId,
+      mediaSource,
       productName,
       productLink,
       sentBy,
@@ -148,6 +149,21 @@ const createReview = async (req, res) => {
         success: false,
         error: 'Media file is required'
       });
+    }
+    const source = mediaKind === 'video' ? (mediaSource || 'upload') : 'upload';
+    if (!['upload', 'youtube', 'facebook'].includes(source)) {
+      return res.status(400).json({ success: false, error: 'Invalid video source' });
+    }
+    if (source !== 'upload') {
+      let parsed;
+      try { parsed = new URL(mediaUrl); } catch (_) {}
+      const host = parsed?.hostname?.toLowerCase().replace(/^www\./, '') || '';
+      const validHost = source === 'youtube'
+        ? ['youtube.com', 'm.youtube.com', 'youtu.be', 'youtube-nocookie.com'].some((h) => host === h || host.endsWith(`.${h}`))
+        : ['facebook.com', 'fb.watch'].some((h) => host === h || host.endsWith(`.${h}`));
+      if (!parsed || !['http:', 'https:'].includes(parsed.protocol) || !validHost) {
+        return res.status(400).json({ success: false, error: `Please enter a valid ${source === 'youtube' ? 'YouTube' : 'Facebook'} video link` });
+      }
     }
     if (!productName || !productName.trim()) {
       return res.status(400).json({
@@ -174,6 +190,7 @@ const createReview = async (req, res) => {
       mediaKind,
       mediaUrl,
       mediaPublicId: mediaPublicId || '',
+      mediaSource: source,
       productName: productName.trim(),
       productLink: (productLink || '').trim(),
       sentBy: (sentBy || '').trim(),
@@ -207,6 +224,7 @@ const updateReview = async (req, res) => {
       'mediaKind',
       'mediaUrl',
       'mediaPublicId',
+      'mediaSource',
       'productName',
       'productLink',
       'sentBy',
@@ -239,6 +257,22 @@ const updateReview = async (req, res) => {
         success: false,
         error: 'Media file is required'
       });
+    }
+    if (review.mediaKind !== 'video') review.mediaSource = 'upload';
+    if (!review.mediaSource) review.mediaSource = 'upload';
+    if (!['upload', 'youtube', 'facebook'].includes(review.mediaSource)) {
+      return res.status(400).json({ success: false, error: 'Invalid video source' });
+    }
+    if (review.mediaSource !== 'upload') {
+      let parsed;
+      try { parsed = new URL(review.mediaUrl); } catch (_) {}
+      const host = parsed?.hostname?.toLowerCase().replace(/^www\./, '') || '';
+      const domains = review.mediaSource === 'youtube'
+        ? ['youtube.com', 'm.youtube.com', 'youtu.be', 'youtube-nocookie.com']
+        : ['facebook.com', 'fb.watch'];
+      if (!parsed || !['http:', 'https:'].includes(parsed.protocol) || !domains.some((d) => host === d || host.endsWith(`.${d}`))) {
+        return res.status(400).json({ success: false, error: `Please enter a valid ${review.mediaSource === 'youtube' ? 'YouTube' : 'Facebook'} video link` });
+      }
     }
     if (!review.productName) {
       return res.status(400).json({

@@ -42,6 +42,11 @@ const videoReviewSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Media file is required']
     },
+    mediaSource: {
+      type: String,
+      enum: ['upload', 'youtube', 'facebook'],
+      default: 'upload'
+    },
     mediaPublicId: {
       type: String,
       default: ''
