@@ -3,11 +3,12 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const dotenv = require('dotenv');
-dotenv.config();
 const cookieParser = require('cookie-parser');
 const compression = require('compression');
 const { getLifetimeStats, getCourierLifetimeStats } = require('./src/lib/couriers/lifetimeStats');
-const { UPLOAD_ROOT } = require('./src/config/localUpload');
+
+// Load environment variables
+dotenv.config();
 
 // Import routes
 const authRoutes = require('./src/routes/authRoutes');
@@ -83,16 +84,17 @@ const floatingContactRoutes = require('./src/routes/floatingContactRoutes');
 
 // Initialize Express app
 const app = express();
-app.set('trust proxy', 1);
 
 // ============================================
 // CORS MIDDLEWARE
 // ============================================
 const allowedOrigins = [
-  'http://localhost:3000',
+  'https://animekido.com',
   'http://localhost:3001',
   'http://localhost:5000',
-  'http://localhost:3000',
+  'https://api.animekido.com',
+
+  'https://animekido.com',
 
   process.env.FRONTEND_URL
 ].filter(Boolean);
@@ -203,7 +205,7 @@ app.use('/api/products', (req, res, next) => {
 // ============================================
 // STATIC FILES
 // ============================================
-app.use('/uploads', express.static(UPLOAD_ROOT, { fallthrough: false, maxAge: '30d' }));
+app.use('/uploads', express.static('uploads'));
 
 // ============================================
 // API ROUTES
