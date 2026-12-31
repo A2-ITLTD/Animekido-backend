@@ -717,6 +717,7 @@ const getPublicNavbar = async (req, res) => {
           icon: 'Flower2',
           logoUrl: '',
         },
+        faviconUrl: navbar.faviconUrl || '',
         topBar: navbar.topBar || {},
         searchPlaceholders,
         styling: navbar.styling || {},
@@ -780,7 +781,7 @@ const updateNavbar = async (req, res) => {
       navbar = await createDefaultNavbar();
     }
 
-    const { items, logo, isActive, searchPlaceholders, styling } = req.body;
+    const { items, logo, faviconUrl, isActive, searchPlaceholders, styling } = req.body;
 
     if (items) {
       navbar.items = items.map((item) => {
@@ -819,6 +820,10 @@ const updateNavbar = async (req, res) => {
 
     if (logo) {
       navbar.logo = { ...navbar.logo, ...logo };
+    }
+
+    if (faviconUrl !== undefined) {
+      navbar.faviconUrl = faviconUrl;
     }
 
     if (Array.isArray(searchPlaceholders)) {

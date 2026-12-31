@@ -340,6 +340,7 @@ const navbarSchema = new mongoose.Schema(
       icon: { type: String, default: 'Flower2' },
       logoUrl: { type: String, default: '' },
     },
+    faviconUrl: { type: String, default: '' },
 
     topBar: {
       phone: { type: String, default: '+880 1XXXXXXXXX' },
