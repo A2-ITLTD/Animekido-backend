@@ -67,6 +67,7 @@ const videoRoutes = require('./src/routes/videoRoutes');
 const reviewSectionRoutes = require('./src/routes/reviewSectionRoutes');
 // Add with other route imports
 const saleBannerRoutes = require('./src/routes/saleBannerRoutes');
+const flashSaleBannerRoutes = require('./src/routes/flashSaleBannerRoutes');
 const videoReviewRoutes = require('./src/routes/videoReviewRoutes');
 const adminRewardRoutes = require('./src/routes/adminRewardRoutes');
 const userRewardRoutes = require('./src/routes/userRewardRoutes');
@@ -291,6 +292,7 @@ app.use('/api/barcodes', barcodeRoutes);
 
 // Add with other route usage
 app.use('/api/sale-banners', saleBannerRoutes);
+app.use('/api/flash-sale-banner', flashSaleBannerRoutes);
 
 app.use('/api/video-reviews', videoReviewRoutes);
 app.use('/api/floating-contact', floatingContactRoutes);

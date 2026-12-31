@@ -1422,9 +1422,9 @@ const getProductById = async (req, res) => {
       }
     }
 
-    // Increment view count
-    product.views += 1;
-    await product.save();
+    // Increment view count without triggering full-document validation
+    await Product.updateOne({ _id: product._id }, { $inc: { views: 1 } });
+    product.views = (product.views || 0) + 1;
 
     // Get related products (same category)
     const relatedProducts = await Product.find({
