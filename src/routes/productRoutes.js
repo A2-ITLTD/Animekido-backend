@@ -1,5 +1,6 @@
 
 const express = require('express');
+const multer = require('multer');
 const router = express.Router();
 const { protect, isModeratorOrAdmin, isAdmin } = require('../middleware/authMiddleware');
 const { generateUniqueSku, validateSku } = require('../controllers/skuController');
@@ -26,6 +27,59 @@ const {
   deleteRestockLog,
   getStockAlertProducts
 } = require('../controllers/productController');
+const { processAndSaveFile } = require('../config/localUpload');
+
+const productMediaUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 100 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, callback) => {
+    const allowed = /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|ogg|quicktime))$/i;
+    if (!allowed.test(file.mimetype)) return callback(new Error('Allowed formats: JPG, PNG, WebP, GIF, MP4, WebM, OGG, MOV'));
+    callback(null, true);
+  },
+});
+
+const uploadRateBuckets = new Map();
+const limitProductUploads = (req, res, next) => {
+  const now = Date.now();
+  const key = req.ip || req.socket.remoteAddress || 'unknown';
+  const bucket = uploadRateBuckets.get(key);
+  if (!bucket || now - bucket.startedAt >= 60_000) {
+    uploadRateBuckets.set(key, { startedAt: now, count: 1 });
+    return next();
+  }
+  if (bucket.count >= 30) return res.status(429).json({ ok: false, error: 'Upload limit reached. Try again in a minute.' });
+  bucket.count += 1;
+  next();
+};
+
+// Upload product media to local VPS storage. Keep this specific route above /:id.
+router.post('/upload', protect, isModeratorOrAdmin, limitProductUploads, (req, res, next) => {
+  productMediaUpload.single('file')(req, res, (error) => {
+    if (error) {
+      const status = error instanceof multer.MulterError ? 413 : 400;
+      return res.status(status).json({ ok: false, error: error.message || 'Upload failed' });
+    }
+    next();
+  });
+}, async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ ok: false, error: 'No file uploaded' });
+    const isVideo = req.file.mimetype.startsWith('video/');
+    const maxSize = isVideo ? 100 * 1024 * 1024 : 10 * 1024 * 1024;
+    if (req.file.size > maxSize) {
+      return res.status(413).json({ ok: false, error: `File too large. Maximum ${isVideo ? '100MB' : '10MB'}.` });
+    }
+
+    const asset = await processAndSaveFile(req.file.buffer, isVideo ? 'products/videos' : 'products', req.file.originalname);
+    const publicApiUrl = process.env.PUBLIC_API_URL || `${req.protocol}://${req.get('host')}`;
+    asset.url = `${publicApiUrl.replace(/\/$/, '')}${asset.url}`;
+    return res.json({ ok: true, asset });
+  } catch (error) {
+    console.error('Product media upload error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not save uploaded media' });
+  }
+});
 
 // ============================================================
 // PUBLIC ROUTES

@@ -119,7 +119,7 @@
 // // ========== FETCH FOOTER DATA (for logo) ==========
 // const fetchFooterData = async () => {
 //   try {
-//     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.animekido.com';
+//     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 //     const response = await fetch(`${API_URL}/api/footer`, { cache: 'no-store' });
 //     const data = await response.json();
 
@@ -191,7 +191,7 @@
 // // ========== FETCH CONTACT INFO (phone, email, address) ==========
 // const fetchContactInfo = async () => {
 //   try {
-//     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.animekido.com';
+//     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 //     const response = await fetch(`${API_URL}/api/contact`, { cache: 'no-store' });
 //     const data = await response.json();
 
@@ -1315,7 +1315,7 @@ const loadLocalImageToBase64 = (imagePath) => {
 // ========== FETCH FOOTER DATA (for logo) ==========
 const fetchFooterData = async () => {
   try {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.animekido.com';
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     const response = await fetch(`${API_URL}/api/footer`, { cache: 'no-store' });
     const data = await response.json();
 

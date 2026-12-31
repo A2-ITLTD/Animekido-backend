@@ -39,10 +39,10 @@ const initiatePayment = async (req, res) => {
       total_amount: orderData.total || 0,
       currency: 'BDT',
       tran_id: transactionId,
-      success_url: returnUrl || `${process.env.FRONTEND_URL || 'https://animekido.com'}/payment/success`,
-      fail_url: cancelUrl || `${process.env.FRONTEND_URL || 'https://animekido.com'}/payment/fail`,
-      cancel_url: cancelUrl || `${process.env.FRONTEND_URL || 'https://animekido.com'}/payment/cancel`,
-      ipn_url: `${process.env.BACKEND_URL || 'https://api.animekido.com'}/api/payments/ipn`,
+      success_url: returnUrl || `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payment/success`,
+      fail_url: cancelUrl || `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payment/fail`,
+      cancel_url: cancelUrl || `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payment/cancel`,
+      ipn_url: `${process.env.BACKEND_URL || 'http://localhost:5000'}/api/payments/ipn`,
       
       // Customer Information
       cus_name: (orderData.customerInfo?.fullName || 'Valued Customer').substring(0, 50),

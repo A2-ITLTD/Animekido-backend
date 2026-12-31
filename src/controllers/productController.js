@@ -10,6 +10,11 @@ const RestockLog = require('../models/RestockLog');
 const extractPublicIdFromUrl = (url) => {
   if (!url) return null;
   try {
+    const localUploadMarker = '/uploads/';
+    const localUploadIndex = url.indexOf(localUploadMarker);
+    if (localUploadIndex !== -1) {
+      return decodeURIComponent(url.slice(localUploadIndex + localUploadMarker.length).split(/[?#]/)[0]);
+    }
     const parts = url.split('/');
     const uploadIndex = parts.findIndex(part => part === 'upload');
     if (uploadIndex !== -1 && uploadIndex + 2 < parts.length) {

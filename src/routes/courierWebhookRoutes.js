@@ -516,15 +516,15 @@
 //         configuration: {
 //             pathao: {
 //                 secret: process.env.PATHAO_WEBHOOK_SECRET ? '✅ Configured' : '⚠️ Not configured',
-//                 callback: `${process.env.WEBHOOK_BASE_URL || 'https://api.animekido.com'}/api/webhooks/courier/pathao`
+//                 callback: `${process.env.WEBHOOK_BASE_URL || 'http://localhost:5000'}/api/webhooks/courier/pathao`
 //             },
 //             redx: {
 //                 token: process.env.REDX_WEBHOOK_TOKEN ? '✅ Configured' : '⚠️ Not configured',
-//                 callback: `${process.env.WEBHOOK_BASE_URL || 'https://api.animekido.com'}/api/webhooks/courier/redx?token=${process.env.REDX_WEBHOOK_TOKEN || 'YOUR_TOKEN'}`
+//                 callback: `${process.env.WEBHOOK_BASE_URL || 'http://localhost:5000'}/api/webhooks/courier/redx?token=${process.env.REDX_WEBHOOK_TOKEN || 'YOUR_TOKEN'}`
 //             },
 //             steadfast: {
 //                 token: process.env.STEADFAST_BEARER_TOKEN ? '✅ Configured' : '⚠️ Not configured',
-//                 callback: `${process.env.WEBHOOK_BASE_URL || 'https://api.animekido.com'}/api/webhooks/courier/steadfast`
+//                 callback: `${process.env.WEBHOOK_BASE_URL || 'http://localhost:5000'}/api/webhooks/courier/steadfast`
 //             }
 //         }
 //     });
@@ -1298,17 +1298,17 @@ router.get('/status', async (req, res) => {
                 pathao: {
                     enabled: pathaoConfig?.enabled || false,
                     hasSecret: !!pathaoConfig?.secret,
-                    callback: `${process.env.WEBHOOK_BASE_URL || 'https://api.animekido.com'}/api/webhooks/courier/pathao`
+                    callback: `${process.env.WEBHOOK_BASE_URL || 'http://localhost:5000'}/api/webhooks/courier/pathao`
                 },
                 redx: {
                     enabled: redxConfig?.enabled || false,
                     hasToken: !!redxConfig?.token,
-                    callback: `${process.env.WEBHOOK_BASE_URL || 'https://api.animekido.com'}/api/webhooks/courier/redx?token=${redxConfig?.token || 'YOUR_TOKEN'}`
+                    callback: `${process.env.WEBHOOK_BASE_URL || 'http://localhost:5000'}/api/webhooks/courier/redx?token=${redxConfig?.token || 'YOUR_TOKEN'}`
                 },
                 steadfast: {
                     enabled: steadfastConfig?.enabled || false,
                     hasBearerToken: !!steadfastConfig?.bearerToken,
-                    callback: `${process.env.WEBHOOK_BASE_URL || 'https://api.animekido.com'}/api/webhooks/courier/steadfast`
+                    callback: `${process.env.WEBHOOK_BASE_URL || 'http://localhost:5000'}/api/webhooks/courier/steadfast`
                 }
             }
         });
