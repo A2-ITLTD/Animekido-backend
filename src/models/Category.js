@@ -104,9 +104,8 @@ const embeddedProductSchema = new mongoose.Schema({
     trim: true
   },
   ageGroup: {
-    type: String,
-    enum: ['', '0-2', '3-5', '6-10', '11-14', '14+'],
-    default: ''
+    type: [{ type: String, enum: ['not-specified', '0-2', '3-5', '6-10', '11-14', '14+'] }],
+    default: []
   },
   images: [{
     url: String,

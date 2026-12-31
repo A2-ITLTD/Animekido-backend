@@ -376,9 +376,8 @@ const productSchema = new mongoose.Schema({
     default: ''
   },
   ageGroup: {
-    type: String,
-    enum: ['', '0-2', '3-5', '6-10', '11-14', '14+'],
-    default: ''
+    type: [{ type: String, enum: ['not-specified', '0-2', '3-5', '6-10', '11-14', '14+'] }],
+    default: []
   },
   promotion: {
     type: String,

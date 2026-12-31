@@ -6,6 +6,13 @@ const Category = require('../models/Category');
 const Barcode = require('../models/Barcode');
 const RestockLog = require('../models/RestockLog');
 
+const VALID_AGE_GROUPS = ['not-specified', '0-2', '3-5', '6-10', '11-14', '14+'];
+const normalizeAgeGroups = (value) => {
+  const values = Array.isArray(value) ? value : (value ? [value] : []);
+  const normalized = [...new Set(values.map(String).filter(age => VALID_AGE_GROUPS.includes(age)))];
+  return normalized.includes('not-specified') ? ['not-specified'] : normalized;
+};
+
 // Helper function to extract public ID from Cloudinary URL
 const extractPublicIdFromUrl = (url) => {
   if (!url) return null;
@@ -547,7 +554,7 @@ const createProduct = async (req, res) => {
       colors: colors || [],
       deliveryInfo: deliveryInfo || '',
       tags: tags || [],
-      ageGroup: ageGroup || '',
+      ageGroup: normalizeAgeGroups(ageGroup),
       promotion: promotion || '',
       isFeatured: isFeatured || false,
       showOnBanner: showOnBanner || false,
@@ -2587,7 +2594,7 @@ const updateProduct = async (req, res) => {
     if (tags !== undefined) {
       product.tags = Array.isArray(tags) ? tags : (tags ? [tags] : []);
     }
-    if (ageGroup !== undefined) product.ageGroup = ageGroup || '';
+    if (ageGroup !== undefined) product.ageGroup = normalizeAgeGroups(ageGroup);
     if (promotion !== undefined) product.promotion = promotion || '';
     if (isFeatured !== undefined) product.isFeatured = isFeatured;
     if (showOnBanner !== undefined) product.showOnBanner = showOnBanner;
